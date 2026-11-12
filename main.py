@@ -2684,7 +2684,7 @@ class TwitterRssPlugin(Star):
                 clean_text = self._clean_html_to_text(title)
 
             for eu in embedded_status_urls:
-                if eu not in clean_text and eu != link:
+                if eu not in clean_text and self._tweet_identity(eu) != self._tweet_identity(link):
                     clean_text = f"{clean_text}\n{eu}".strip()
 
             rt_analysis = self._analyze_retweet_and_quote(
@@ -2775,6 +2775,17 @@ class TwitterRssPlugin(Star):
             if v_u:
                 vid_urls.append(v_u)
 
+        # Nitter may expose only a status link labelled Video plus a /media/
+        # cover image. This is still a video, even without a <video> element.
+        item_id = cls._tweet_identity(item_el.findtext("link") or "")
+        for anchor in re.finditer(r"<a\b[^>]*href=[\"']([^\"']+)[\"'][^>]*>(.*?)</a\s*>", raw_html, flags=re.I | re.S):
+            href, contents = html.unescape(anchor.group(1)), anchor.group(2)
+            if (re.search(r"/status/\d+", href)
+                    and (not item_id or cls._tweet_identity(href) == item_id)
+                    and re.search(r"<img\b", contents, flags=re.I)
+                    and cls._clean_html_to_text(contents).casefold() == "video"):
+                has_video = True
+
         # 3. 扫描 raw_html 中可能内嵌的推特视频缩略图域名 (ext_tw_video_thumb / tweet_video_thumb / amplify_video_thumb)
         for match in re.finditer(
             r'https?://pbs\.twimg\.com/(?:ext_tw_video_thumb|tweet_video_thumb|amplify_video_thumb)/[^\s"\'<>]+',
@@ -2835,6 +2846,10 @@ class TwitterRssPlugin(Star):
     def _clean_html_to_text(raw_html: str) -> str:
         if not raw_html:
             return ""
+        raw_html = re.sub(
+            r"(<a\b[^>]*>\s*)(?:<br\s*/?>\s*)?Video\s*(?:<br\s*/?>\s*)?(?=<img\b)",
+            r"\1", raw_html, flags=re.I,
+        )
         text = re.sub(r"<br\s*/?>", "\n", raw_html, flags=re.I)
         text = re.sub(r"</p\s*>", "\n\n", text, flags=re.I)
         text = re.sub(r"</?blockquote[^>]*>", "\n", text, flags=re.I)
@@ -3440,6 +3455,22 @@ class TwitterRssPlugin(Star):
 
         return False
 
+    async def _fetch_video_details_from_feed(self, username: str, status_id: str) -> dict[str, Any]:
+        """Recover a missing video URL from an exact status in an alternate RSS."""
+        for host in ("fxtwitter.com", "fixupx.com"):
+            url = f"https://{host}/{username}/feed.xml"
+            try:
+                response = await self._fetch_feed_response(url)
+                response.raise_for_status()
+                tweets = await asyncio.to_thread(self._parse_rss_xml, response.text, username)
+                for candidate in tweets:
+                    if self._tweet_identity(candidate) == status_id and candidate.get("video_urls"):
+                        logger.info(f"[TwitterRSS] 已从 {host} 补全视频推文 {status_id} 的视频地址")
+                        return candidate
+            except Exception as exc:
+                logger.debug(f"[TwitterRSS] 视频推文 {status_id} 的 RSS 补全失败 ({host}): {exc}")
+        return {}
+
     async def _prepare_tweet_media(self, tweet: dict[str, Any]) -> dict[str, Any]:
         """
         预下载推文真实头像、配图并拆分正文与标签，同时处理：
@@ -3565,6 +3596,10 @@ class TwitterRssPlugin(Star):
             target_u = str(prepared.get("username") or sub_username).strip().lstrip("@")
             if target_u and sid:
                 st_detail = await self._fetch_single_status_cached(target_u, sid)
+                if not st_detail.get("video_urls"):
+                    feed_detail = await self._fetch_video_details_from_feed(target_u, sid)
+                    if feed_detail:
+                        st_detail = feed_detail
                 if st_detail.get("video_urls"):
                     prepared["video_urls"] = list(st_detail["video_urls"])
                     prepared["has_video"] = True
@@ -4102,6 +4137,31 @@ class TwitterRssPlugin(Star):
         ))
 
     @staticmethod
+    def _is_unsupported_rich_media_error(exc: BaseException) -> bool:
+        """Return true for terminal platform media-format rejections.
+
+        QQ Official rejects some video/image codecs as rich media. Retrying the
+        same file cannot change that result, so the tweet should fall back to
+        its already-rendered card and be marked delivered.
+        """
+        parts: list[str] = []
+        current: BaseException | None = exc
+        seen: set[int] = set()
+        while current is not None and id(current) not in seen:
+            seen.add(id(current))
+            parts.append(str(current))
+            current = current.__cause__ or current.__context__
+        text = " ".join(parts).casefold()
+        return any(marker in text for marker in (
+            "富媒体文件格式不支持",
+            "媒体文件格式不支持",
+            "富媒体格式不支持",
+            "unsupported media format",
+            "media format not supported",
+            "rich media format not supported",
+        ))
+
+    @staticmethod
     def _make_image_comp(path_or_url: str) -> Comp.Image:
         if path_or_url.startswith(("http://", "https://")):
             return Comp.Image.fromURL(path_or_url)
@@ -4274,6 +4334,8 @@ class TwitterRssPlugin(Star):
         sent_image_indexes = {int(i) for i in (progress.get("images") or []) if str(i).isdigit()}
         sent_video_indexes = {int(i) for i in (progress.get("videos") or []) if str(i).isdigit()}
 
+        terminal_media_fallback = False
+
         async def finish_delivery():
             progress_map.pop(progress_key, None)
             await self._save_state()
@@ -4342,7 +4404,18 @@ class TwitterRssPlugin(Star):
                 for raw_img in raw_images:
                     chain_comps.append(self._make_image_comp(raw_img))
                 chain_comps.extend(link_components)
-                await self._send_to_umo(umo, MessageChain(chain_comps))
+                try:
+                    await self._send_to_umo(umo, MessageChain(chain_comps))
+                except Exception as media_exc:
+                    if not self._is_unsupported_rich_media_error(media_exc):
+                        raise
+                    terminal_media_fallback = True
+                    logger.warning(
+                        f"[TwitterRSS] 群聊 {umo} 富媒体格式不支持，降级仅发送推文卡片: {media_exc}"
+                    )
+                    await self._send_to_umo(
+                        umo, MessageChain([self._make_image_comp(rendered_card_path)] + link_components)
+                    )
                 await finish_delivery()
                 return
 
@@ -4352,7 +4425,18 @@ class TwitterRssPlugin(Star):
                 for raw_img in raw_images:
                     chain_comps.append(self._make_image_comp(raw_img))
                 chain_comps.extend(link_components)
-                await self._send_to_umo(umo, MessageChain(chain_comps))
+                try:
+                    await self._send_to_umo(umo, MessageChain(chain_comps))
+                except Exception as media_exc:
+                    if not self._is_unsupported_rich_media_error(media_exc):
+                        raise
+                    terminal_media_fallback = True
+                    logger.warning(
+                        f"[TwitterRSS] 群聊 {umo} 富媒体格式不支持，降级仅发送推文卡片: {media_exc}"
+                    )
+                    await self._send_to_umo(
+                        umo, MessageChain([self._make_image_comp(rendered_card_path)] + link_components)
+                    )
                 await finish_delivery()
             else:
                 if not progress.get("card"):
@@ -4365,7 +4449,15 @@ class TwitterRssPlugin(Star):
                     if video_index in sent_video_indexes:
                         continue
                     await asyncio.sleep(0.6)
-                    await self._send_to_umo(umo, MessageChain([self._make_video_comp(raw_video)]))
+                    try:
+                        await self._send_to_umo(umo, MessageChain([self._make_video_comp(raw_video)]))
+                    except Exception as media_exc:
+                        if not self._is_unsupported_rich_media_error(media_exc):
+                            raise
+                        terminal_media_fallback = True
+                        logger.warning(
+                            f"[TwitterRSS] 群聊 {umo} 视频富媒体格式不支持，已跳过该视频并保留卡片: {media_exc}"
+                        )
                     sent_video_indexes.add(video_index)
                     progress["videos"] = sorted(sent_video_indexes)
                     await self._save_state()
@@ -4373,9 +4465,17 @@ class TwitterRssPlugin(Star):
                     if image_index in sent_image_indexes:
                         continue
                     await asyncio.sleep(0.6)
-                    await self._send_to_umo(
-                        umo, MessageChain([self._make_image_comp(raw_img)])
-                    )
+                    try:
+                        await self._send_to_umo(
+                            umo, MessageChain([self._make_image_comp(raw_img)])
+                        )
+                    except Exception as media_exc:
+                        if not self._is_unsupported_rich_media_error(media_exc):
+                            raise
+                        terminal_media_fallback = True
+                        logger.warning(
+                            f"[TwitterRSS] 群聊 {umo} 图片富媒体格式不支持，已跳过该图片并保留卡片: {media_exc}"
+                        )
                     sent_image_indexes.add(image_index)
                     progress["images"] = sorted(sent_image_indexes)
                     await self._save_state()
@@ -4385,6 +4485,16 @@ class TwitterRssPlugin(Star):
             )
         except Exception as e:
             logger.error(f"[TwitterRSS] 向群聊会话 {umo} 推送推文失败: {e}")
+            if terminal_media_fallback:
+                # The card was already delivered and the platform rejected only
+                # the rich-media part. Treat this as terminal so the scanner
+                # records the tweet as seen instead of replaying the card.
+                try:
+                    progress_map.pop(progress_key, None)
+                    await self._save_state()
+                except Exception as cleanup_exc:
+                    logger.debug(f"[TwitterRSS] 清理富媒体失败进度跳过: {cleanup_exc}")
+                return True
             if self._is_non_retryable_delivery_error(e):
                 raise RuntimeError(f"消息内容违规，已停止该推文重试: {e}") from e
             return False

@@ -32,11 +32,11 @@ def load_plugin_methods():
         "_get_rule_accounts", "_get_rule_hashtags", "_tweet_identity", "_tweet_contains_hashtag", "_resolve_target_umo",
         "_record_event_umo", "_find_or_create_group_rule", "check_all_accounts",
         "test_push_for_group", "tw_test", "tw_check", "run_daily_digest", "_matches_rule_subscription",
-        "_render_font_css", "push_tweet_to_umo", "_send_to_umo", "_should_send_original_images", "_tweet_external_links", "_is_non_retryable_delivery_error",
+        "_render_font_css", "push_tweet_to_umo", "_send_to_umo", "_should_send_original_images", "_tweet_external_links", "_is_non_retryable_delivery_error", "_is_unsupported_rich_media_error",
         "_extract_direct_tweet_url", "_build_tweet_from_status_url",
         "_parse_rss_xml", "_parse_hashtag_feed", "_analyze_retweet_and_quote", "_clean_html_to_text",
         "_extract_images_and_videos", "_parse_pub_date", "_extract_external_links",
-        "_prepare_tweet_media", "_extract_media_from_fx_dict",
+        "_prepare_tweet_media", "_fetch_video_details_from_feed", "_extract_media_from_fx_dict",
         "_download_video_cached",
         "_migrate_group_read_state",
         "_validate_rendered_image_sync", "_render_html_to_image", "_http_get_with_recovery",
@@ -467,7 +467,7 @@ class CommandScopeTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_image_originals_and_video_covers_follow_separate_delivery_rules(self):
         p = self.plugin
-        p.config["push_format_config"] = {"enable_japanese_furigana": False, "enable_merge_forward_over_3": False}
+        p.config["push_format_config"] = {"enable_japanese_furigana": False, "enable_merge_forward_over_3": True, "merge_forward_image_threshold": 1}
         p._render_html_to_image = AsyncMock(return_value="card.png")
         p._make_image_comp = Mock(side_effect=lambda path: "image:" + path)
         p._make_video_comp = Mock(side_effect=lambda path: "video:" + path)
@@ -485,6 +485,30 @@ class CommandScopeTests(unittest.IsolatedAsyncioTestCase):
                 tweet = dict(id="media-1", username="alice", local_images=["original.jpg"], **fields)
                 await Plugin.push_tweet_to_umo(p, tweet, self.rule["target_umo"], group_rule=rule)
                 self.assertEqual([call.args[1] for call in p._send_to_umo.await_args_list], expected)
+
+    async def test_unsupported_rich_media_falls_back_to_card_and_completes(self):
+        p = self.plugin
+        p.config["push_format_config"] = {"enable_japanese_furigana": False, "enable_merge_forward_over_3": True, "merge_forward_image_threshold": 1}
+        p._render_html_to_image = AsyncMock(return_value="card.png")
+        p._make_image_comp = Mock(side_effect=lambda path: "image:" + path)
+        p._make_video_comp = Mock(side_effect=lambda path: "video:" + path)
+        p._tweet_external_links = Mock(return_value=[])
+        p._send_to_umo = AsyncMock(side_effect=[
+            True,
+            RuntimeError("ServerError: 富媒体文件格式不支持"),
+        ])
+        result = await Plugin.push_tweet_to_umo(
+            p,
+            {"id": "unsupported-1", "username": "alice", "has_video": True, "local_videos": ["bad.mp4"]},
+            self.rule["target_umo"],
+        )
+        self.assertIsNot(result, False)
+        self.assertEqual(
+            [call.args[1] for call in p._send_to_umo.await_args_list],
+            [["image:card.png"], ["video:bad.mp4"]],
+        )
+        self.assertTrue(Plugin._is_unsupported_rich_media_error(RuntimeError("富媒体文件格式不支持")))
+        self.assertFalse(Plugin._is_unsupported_rich_media_error(RuntimeError("网络超时")))
 
     async def test_content_policy_failure_is_terminal_and_not_reported_for_retry(self):
         p = self.plugin
@@ -547,3 +571,69 @@ class QuoteFallbackTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(RuntimeError):
             await p._prepare_tweet_media(dict(username="alice", is_quote=True,
                                               quote_username="bob", quote_status_id="456"))
+
+
+class NitterVideoTests(unittest.IsolatedAsyncioTestCase):
+    def make_rss(self):
+        return """<rss><channel><item><title>my post</title>
+        <link>https://x.com/pk_gmd40639/status/2119140287528538452</link>
+        <description><![CDATA[<p>my post</p>
+        <a href="https://nitter.test/pk_gmd40639/status/2119140287528538452#m">
+        <br>Video<br><img src="https://pbs.twimg.com/media/cover.jpg" /></a>]]></description>
+        </item></channel></rss>"""
+
+    async def test_nitter_cover_link_is_video_and_label_is_not_body(self):
+        tweet = Plugin()._parse_rss_xml(self.make_rss(), "pk_gmd40639")[0]
+        self.assertTrue(tweet["has_video"])
+        self.assertEqual(tweet["video_urls"], [])
+        self.assertEqual(tweet["images"], ["https://pbs.twimg.com/media/cover.jpg"])
+        self.assertEqual(tweet["text"], "my post")
+
+    async def test_word_video_with_plain_photo_does_not_trigger_video(self):
+        p = Plugin()
+        images, videos, has_video = p._extract_images_and_videos(
+            ET.Element("item"), '<p>Video</p><img src="https://pbs.twimg.com/media/photo.jpg" />')
+        self.assertFalse(has_video)
+        self.assertEqual(videos, [])
+
+    async def test_api_failure_uses_rss_then_downloads_video(self):
+        p = Plugin()
+        tweet = p._parse_rss_xml(self.make_rss(), "pk_gmd40639")[0]
+        p._fetch_user_profile_cached = AsyncMock(return_value={})
+        p._fetch_single_status_cached = AsyncMock(return_value={})
+        p._fetch_video_details_from_feed = AsyncMock(return_value={
+            "video_urls": ["https://video.twimg.com/movie.mp4"], "images": tweet["images"]})
+        p._download_image_cached = AsyncMock(return_value=("cover.jpg", "data:image/jpeg;base64,abc"))
+        p._download_video_cached = AsyncMock(return_value="movie.mp4")
+        p._split_tweet_body_and_tags = lambda text: (text, [])
+        prepared = await p._prepare_tweet_media(tweet)
+        self.assertEqual(prepared["local_videos"], ["movie.mp4"])
+        p._fetch_video_details_from_feed.assert_awaited_once_with("pk_gmd40639", "2119140287528538452")
+        p._download_video_cached.assert_awaited_once_with("https://video.twimg.com/movie.mp4")
+
+    async def test_feed_fallback_only_accepts_exact_id(self):
+        p = Plugin()
+        def response(body):
+            return httpx.Response(200, text=body, request=httpx.Request("GET", "https://feed.test"))
+        p._fetch_feed_response = AsyncMock(side_effect=[response("first"), response("second")])
+        p._parse_rss_xml = Mock(side_effect=[
+            [{"id": "999", "video_urls": ["wrong.mp4"]}],
+            [{"id": "https://x.com/alice/status/123", "video_urls": ["correct.mp4"]}],
+        ])
+        detail = await p._fetch_video_details_from_feed("alice", "123")
+        self.assertEqual(detail["video_urls"], ["correct.mp4"])
+
+    async def test_video_without_any_url_remains_retryable(self):
+        p = Plugin()
+        tweet = p._parse_rss_xml(self.make_rss(), "pk_gmd40639")[0]
+        p._fetch_user_profile_cached = AsyncMock(return_value={})
+        p._fetch_single_status_cached = AsyncMock(return_value={})
+        p._fetch_video_details_from_feed = AsyncMock(return_value={})
+        p._download_image_cached = AsyncMock(return_value=("cover.jpg", "base64"))
+        p._split_tweet_body_and_tags = lambda text: (text, [])
+        with self.assertRaisesRegex(RuntimeError, "视频直链"):
+            await p._prepare_tweet_media(tweet)
+
+
+
+
