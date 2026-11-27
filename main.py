@@ -42,8 +42,12 @@ DAILY_DIGEST_TMPL = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset
 
 
 # 内置多源回退路由列表
-DEFAULT_HASHTAG_SEARCH_URL = "https://nitter.kareem.one/search/rss?f=tweets&q={query}"
-DEFAULT_HASHTAG_FALLBACK_URLS = [
+DEFAULT_HASHTAG_SEARCH_URLS = (
+    "https://ruf.st/search/rss?f=tweets&q={query}",
+    "https://nitter.mie.foundation/search/rss?f=tweets&q={query}",
+)
+LEGACY_HASHTAG_SEARCH_URL = "https://nitter.kareem.one/search/rss?f=tweets&q={query}"
+LEGACY_HASHTAG_FALLBACK_URLS = [
     "https://nitter.meowing.monster/search/rss?f=tweets&q={query}",
     "https://nitter.pp.ua/search/rss?f=tweets&q={query}",
     "https://nitter.netbub.com/search/rss?f=tweets&q={query}",
@@ -85,7 +89,7 @@ CONFIG_SECTIONS = {
     "push_format_config": ("推送样式与链接", ["enable_japanese_furigana", "japanese_furigana_style", "include_external_links", "direct_link_force_push", "push_send_mode", "enable_merge_forward_over_3", "merge_forward_image_threshold", "merge_forward_uin"]),
     "ai_config": ("AI 模型与筛选", ["text_provider_id", "vision_provider_id", "image_tweet_bypass_text_filter", "vision_system_prompt", "vision_filter_instructions", "text_system_prompt", "text_filter_instructions"]),
     "fetch_config": ("抓取与并发配置", ["poll_interval_minutes", "fetch_concurrency", "processing_concurrency", "request_interval_seconds", "max_video_download_mb", "first_run_mark_seen", "test_push_tweet_count"]),
-    "source_config": ("订阅源与网络配置", ["rss_base_url", "enable_multi_source_fallback", "hashtag_search_url", "hashtag_search_fallback_urls", "http_proxy"]),
+    "source_config": ("订阅源与网络配置", ["rss_base_url", "enable_multi_source_fallback", "hashtag_search_urls", "hashtag_search_url", "hashtag_search_fallback_urls", "http_proxy"]),
     "digest_config": ("每日简报配置", ["enable_daily_digest", "daily_digest_time", "daily_digest_max_items", "daily_digest_prompt"]),
 }
 
@@ -1261,7 +1265,23 @@ class TwitterRssPlugin(Star):
                         self.config[section] = {}
                     self.config[section][field] = self.config.pop(field)
                     changed = True
-        return changed
+        sources = self.config.get("source_config")
+        if not isinstance(sources, dict):
+            return changed
+        legacy_primary = sources.get("hashtag_search_url") or ""
+        legacy_fallbacks = sources.get("hashtag_search_fallback_urls") or []
+        if not legacy_primary and not legacy_fallbacks:
+            return changed
+
+        if not sources.get("hashtag_search_urls"):
+            if legacy_primary == LEGACY_HASHTAG_SEARCH_URL and legacy_fallbacks == LEGACY_HASHTAG_FALLBACK_URLS:
+                sources["hashtag_search_urls"] = list(DEFAULT_HASHTAG_SEARCH_URLS)
+            else:
+                fallbacks = legacy_fallbacks if isinstance(legacy_fallbacks, list) else []
+                sources["hashtag_search_urls"] = [legacy_primary or LEGACY_HASHTAG_SEARCH_URL, *fallbacks]
+        sources["hashtag_search_url"] = ""
+        sources["hashtag_search_fallback_urls"] = []
+        return True
 
     @staticmethod
     def _group_config_schema(schema: dict[str, Any]) -> None:
@@ -1425,22 +1445,22 @@ class TwitterRssPlugin(Star):
                     if s_dict.get(field) != definition:
                         s_dict[field] = definition
                         changed_flag = True
-                search_field = {
-                    "description": "标签搜索 RSS 接口地址",
-                    "type": "string", "default": DEFAULT_HASHTAG_SEARCH_URL,
-                    "hint": "默认使用公开 Nitter 搜索 RSS，无需密钥。{query} 自动替换为编码后的 #标签；留空也使用默认源。也可填写自建 RSSHub 搜索 URL。公共实例可能限流或停用。",
+                search_fields = {
+                    "hashtag_search_urls": {
+                        "description": "标签搜索源（按顺序尝试）", "type": "list", "default": [],
+                        "hint": "列表第一项为主源，其余按顺序回退。每项须含 {query}，插件会替换为编码后的 #标签。留空恢复内置公共源，无需密钥，可能限流。只填一项时不回退。",
+                    },
+                    "hashtag_search_url": {
+                        "description": "旧版标签搜索主源", "type": "string", "default": "", "invisible": True,
+                    },
+                    "hashtag_search_fallback_urls": {
+                        "description": "旧版标签搜索回退源", "type": "list", "default": [], "invisible": True,
+                    },
                 }
-                if s_dict.get("hashtag_search_url") != search_field:
-                    s_dict["hashtag_search_url"] = search_field
-                    changed_flag = True
-                fallback_field = {
-                    "description": "标签搜索回退源（按顺序尝试）",
-                    "type": "list", "default": list(DEFAULT_HASHTAG_FALLBACK_URLS),
-                    "hint": "主源失败后按列表顺序回退。预选 meowing.monster、pp.ua、netbub.com；后两者当前出口可能遇到 403。均需含 {query}。可增删或调整顺序，清空列表关闭回退。",
-                }
-                if s_dict.get("hashtag_search_fallback_urls") != fallback_field:
-                    s_dict["hashtag_search_fallback_urls"] = fallback_field
-                    changed_flag = True
+                for field, definition in search_fields.items():
+                    if s_dict.get(field) != definition:
+                        s_dict[field] = definition
+                        changed_flag = True
                 try:
                     templates_dict = s_dict.get("group_subscriptions", {}).get("templates", {})
                     if not isinstance(templates_dict, dict) or "group_rule" not in templates_dict:
@@ -1721,28 +1741,28 @@ class TwitterRssPlugin(Star):
             for tag in tags
         )
 
-    def _build_hashtag_search_url(self, tag: str, template: str | None = None) -> str:
-        template = str((self._get_setting("hashtag_search_url", "") if template is None else template) or "").strip()
-        if not template:
-            template = DEFAULT_HASHTAG_SEARCH_URL
-        if "{query}" not in template or urlsplit(template).scheme not in ("http", "https"):
-            raise ValueError("hashtag_search_url 必须是包含 {query} 的 HTTP(S) URL")
+    @staticmethod
+    def _build_hashtag_search_url(tag: str, template: str) -> str:
+        parsed = urlsplit(template)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname or not any(
+            "{query}" in part for part in (parsed.path, parsed.query)
+        ):
+            raise ValueError("标签搜索源须为包含 {query} 的 HTTP(S) 地址")
         return template.replace("{query}", quote("#" + tag, safe=""))
 
     def _get_hashtag_search_urls(self, tag: str) -> list[str]:
-        fallbacks = self._get_setting("hashtag_search_fallback_urls", DEFAULT_HASHTAG_FALLBACK_URLS)
-        if not isinstance(fallbacks, list):
-            logger.warning("[TwitterRSS] hashtag_search_fallback_urls 必须为列表，已跳过回退配置")
-            fallbacks = []
-        templates = [self._get_setting("hashtag_search_url") or DEFAULT_HASHTAG_SEARCH_URL, *fallbacks]
+        templates = self._get_setting("hashtag_search_urls", [])
+        if not isinstance(templates, list):
+            logger.warning("[TwitterRSS] hashtag_search_urls 必须为列表，已使用内置搜索源")
+            templates = []
         urls = []
-        for template in templates:
+        for index, template in enumerate(templates or DEFAULT_HASHTAG_SEARCH_URLS, start=1):
             if not isinstance(template, str) or not template.strip():
                 continue
             try:
-                url = self._build_hashtag_search_url(tag, template)
-            except ValueError as exc:
-                logger.warning(f"[TwitterRSS] 标签搜索源配置无效，已跳过: {exc}")
+                url = self._build_hashtag_search_url(tag, template.strip())
+            except ValueError:
+                logger.debug(f"[TwitterRSS] 标签搜索列表第 {index} 项地址无效，已跳过")
                 continue
             if url not in urls:
                 urls.append(url)
@@ -1752,12 +1772,14 @@ class TwitterRssPlugin(Star):
         root = ET.fromstring(body)
         if root.tag != "rss" or root.find("channel") is None:
             raise ValueError("标签搜索接口必须返回 RSS 2.0，不能是 HTML 或 JSON")
+        items = root.findall("./channel/item")
         tweets = []
-        for item in root.findall("./channel/item"):
+        parsed_item_seen = False
+        for item in items:
             link = (item.findtext("link") or "").strip()
             match = re.search(r"/([A-Za-z0-9_]{1,15})/status/(\d+)", urlsplit(link).path)
             if not match:
-                logger.warning(f"[TwitterRSS] 标签 #{tag} 搜索结果缺少作者与推文链接，已跳过一条")
+                logger.debug(f"[TwitterRSS] 标签 #{tag} 搜索结果缺少作者与推文链接，已跳过一条")
                 continue
             username, status_id = match.groups()
             item.find("link").text = f"https://x.com/{username}/status/{status_id}"
@@ -1783,7 +1805,8 @@ class TwitterRssPlugin(Star):
             ET.SubElement(channel, "title").text = creator
             channel.append(item)
             parsed = self._parse_rss_xml(ET.tostring(rss, encoding="unicode"), username)
-            matched = []
+            if parsed:
+                parsed_item_seen = True
             for tweet in parsed:
                 tweet["id"] = status_id
                 if not self._tweet_contains_hashtag(tweet, tag):
@@ -1792,32 +1815,46 @@ class TwitterRssPlugin(Star):
                     )
                     continue
                 tweet["subscription_hashtag"] = tag
-                matched.append(tweet)
-            tweets.extend(matched)
-        if root.findall("./channel/item") and not tweets:
+                tweets.append(tweet)
+        if items and not parsed_item_seen:
             raise ValueError("搜索结果没有可识别的推文链接，无法确认作者")
         return sorted(tweets, key=lambda tweet: tweet["timestamp"])
 
     async def _fetch_hashtag_tweets(self, tag: str) -> list[dict[str, Any]]:
-        urls = self._prioritize_feed_urls(self._get_hashtag_search_urls(tag))
-        empty_feed_seen = False
+        urls = self._get_hashtag_search_urls(tag)
+        valid_feed_seen = False
+        failures = []
         for index, url in enumerate(urls):
+            host = urlsplit(url).hostname or "未知主机"
             try:
                 resp = await self._fetch_feed_response(url)
                 resp.raise_for_status()
                 tweets = await asyncio.to_thread(self._parse_hashtag_feed, resp.text, tag)
                 if not tweets:
-                    empty_feed_seen = True
-                    logger.info(f"[TwitterRSS] 标签 #{tag} 搜索源 {urlsplit(url).netloc} 返回空 RSS，尝试其他源")
+                    valid_feed_seen = True
+                    next_step = "，尝试其他源" if index + 1 < len(urls) else ""
+                    logger.info(f"[TwitterRSS] 标签 #{tag} 搜索源 {host} 无精确匹配{next_step}")
                     continue
-                logger.info(f"[TwitterRSS] 标签 #{tag} 搜索成功: {len(tweets)} 条推文，源 {urlsplit(url).netloc}（候选 {index + 1}/{len(urls)}）")
+                logger.info(f"[TwitterRSS] 标签 #{tag} 搜索成功: {len(tweets)} 条推文，源 {host}（候选 {index + 1}/{len(urls)}）")
                 return tweets
             except Exception as exc:
                 if isinstance(exc, (ValueError, ET.ParseError)):
                     self._cool_down_feed(url)
-                logger.debug(f"[TwitterRSS] 标签 #{tag} 搜索源 {urlsplit(url).netloc} 失败: {type(exc).__name__}: {str(exc).strip() or repr(exc)}")
-        if not empty_feed_seen:
-            logger.warning(f"[TwitterRSS] 标签 #{tag} 所有搜索源均失败（{len(urls)} 个候选）")
+                if isinstance(exc, httpx.HTTPStatusError):
+                    reason = f"HTTP {exc.response.status_code}"
+                elif isinstance(exc, ET.ParseError):
+                    reason = "响应不是有效 XML"
+                elif isinstance(exc, ValueError):
+                    reason = str(exc)
+                elif isinstance(exc, RuntimeError) and "冷却中" in str(exc):
+                    reason = "源站冷却中"
+                else:
+                    reason = type(exc).__name__
+                failures.append(f"{host}：{reason}")
+                logger.debug(f"[TwitterRSS] 标签 #{tag} 搜索源 {host} 失败: {reason}")
+        if not valid_feed_seen:
+            detail = "；".join(failures) or "没有有效的搜索源配置"
+            logger.warning(f"[TwitterRSS] 标签 #{tag} 所有搜索源均失败（{len(urls)} 个候选）: {detail}")
         return []
 
     # =========================================================================

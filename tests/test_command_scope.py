@@ -18,7 +18,7 @@ import re
 import time
 import unicodedata
 from types import SimpleNamespace
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit, quote
 import unittest
 import httpx
 from furigana import annotate_original
@@ -34,7 +34,8 @@ def load_plugin_methods():
         "test_push_for_group", "tw_test", "tw_check", "run_daily_digest", "_matches_rule_subscription",
         "_render_font_css", "push_tweet_to_umo", "_send_to_umo", "_should_send_original_images", "_tweet_external_links", "_is_non_retryable_delivery_error", "_is_unsupported_rich_media_error",
         "_extract_direct_tweet_url", "_build_tweet_from_status_url",
-        "_parse_rss_xml", "_parse_hashtag_feed", "_analyze_retweet_and_quote", "_clean_html_to_text",
+        "_get_hashtag_search_urls", "_build_hashtag_search_url", "_fetch_hashtag_tweets",
+        "_migrate_grouped_config", "_parse_rss_xml", "_parse_hashtag_feed", "_analyze_retweet_and_quote", "_clean_html_to_text",
         "_extract_images_and_videos", "_parse_pub_date", "_extract_external_links",
         "_prepare_tweet_media", "_fetch_video_details_from_feed", "_extract_media_from_fx_dict",
         "_download_video_cached",
@@ -55,6 +56,10 @@ def load_plugin_methods():
             method.decorator_list = []
     sections = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "CONFIG_SECTIONS" for t in n.targets))
     module = ast.Module(body=[ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0),
+                             *[n for n in tree.body if isinstance(n, ast.Assign) and any(
+                                 isinstance(t, ast.Name) and t.id in {
+                                     "DEFAULT_HASHTAG_SEARCH_URLS", "LEGACY_HASHTAG_SEARCH_URL", "LEGACY_HASHTAG_FALLBACK_URLS",
+                                 } for t in n.targets)],
                              ast.ClassDef(name="Plugin", bases=[], keywords=[], body=methods, decorator_list=[])], type_ignores=[])
     prompt_defaults = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "AI_PROMPT_DEFAULTS" for t in n.targets))
     status_pattern = next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "_STATUS_URL_RE" for t in n.targets))
@@ -68,7 +73,7 @@ def load_plugin_methods():
                      _clean_digest_text=lambda text, **kwargs: text,
                      _compute_harmonious_digest_theme=lambda items, theme: (theme, theme, theme),
                      MessageChain=lambda items: items,
-                     logger=logging.getLogger("scope-tests"), CONFIG_SECTIONS=ast.literal_eval(sections.value), urlsplit=urlsplit)
+                     logger=logging.getLogger("scope-tests"), CONFIG_SECTIONS=ast.literal_eval(sections.value), urlsplit=urlsplit, quote=quote)
     exec(compile(ast.fix_missing_locations(module), "main.py (extracted methods)", "exec"), namespace)
     return namespace["Plugin"]
 
@@ -542,6 +547,89 @@ class HashtagMatchingTests(unittest.TestCase):
         p = Plugin()
         tweets = p._parse_hashtag_feed(rss, "桃源郷屋さん")
         self.assertEqual([t["username"] for t in tweets], ["alice"])
+
+
+class HashtagSearchTests(unittest.IsolatedAsyncioTestCase):
+    TAG = "桃源郷屋さん"
+    HOSTS = ("primary.example", "backup.example", "last.example")
+    RSS = """<rss><channel><item><title>新作 #{tag}</title>
+        <link>https://source.example/artist/status/123</link>
+        <description>新作 #{tag}</description></item></channel></rss>"""
+
+    def setUp(self):
+        self.plugin = Plugin()
+        self.templates = [f"https://{host}/search/rss?f=tweets&q={{query}}" for host in self.HOSTS]
+        self.plugin.config = {"source_config": {"hashtag_search_urls": self.templates}}
+        self.plugin._http_get_with_recovery = AsyncMock(side_effect=self.get)
+        self.responses = {}
+        self.requested = []
+
+    async def get(self, url):
+        parsed = urlsplit(url)
+        self.assertEqual(parse_qs(parsed.query)["q"], ["#" + self.TAG])
+        self.requested.append(parsed.hostname)
+        outcome = self.responses[parsed.hostname]
+        if isinstance(outcome, Exception):
+            raise outcome
+        status, body, *headers = outcome
+        return httpx.Response(status, text=body, headers=headers[0] if headers else None,
+                              request=httpx.Request("GET", url))
+
+    async def test_primary_wins_even_if_backup_has_better_health_score(self):
+        self.plugin._feed_hosts()[self.HOSTS[0]] = {"pending": 2}
+        self.responses[self.HOSTS[0]] = (200, self.RSS.format(tag=self.TAG))
+        result = await self.plugin._fetch_hashtag_tweets(self.TAG)
+        self.assertEqual(self.requested, [self.HOSTS[0]])
+        self.assertEqual([t["subscription_hashtag"] for t in result], [self.TAG])
+
+    async def test_timeout_then_rate_limit_follow_configured_order(self):
+        self.responses.update(zip(self.HOSTS, (
+            httpx.ConnectTimeout("timed out"), (429, "", {"Retry-After": "60"}),
+            (200, self.RSS.format(tag=self.TAG)),
+        )))
+        self.assertEqual(len(await self.plugin._fetch_hashtag_tweets(self.TAG)), 1)
+        self.assertEqual(self.requested, list(self.HOSTS))
+        self.assertEqual(self.plugin._feed_hosts()[self.HOSTS[1]]["cooldown_reason"], "HTTP 429")
+
+    async def test_all_unavailable_logs_one_warning_with_reasons(self):
+        self.responses.update(zip(self.HOSTS, (
+            (503, ""), (200, "<html>challenge"), httpx.ConnectError("offline"),
+        )))
+        with self.assertLogs("scope-tests", "WARNING") as captured:
+            self.assertEqual(await self.plugin._fetch_hashtag_tweets(self.TAG), [])
+        self.assertEqual(self.requested, list(self.HOSTS))
+        self.assertEqual(len(captured.output), 1)
+        for reason in ("HTTP 503", "响应不是有效 XML", "ConnectError"):
+            self.assertIn(reason, captured.output[0])
+
+    async def test_valid_no_match_does_not_trigger_warning_or_cooldown(self):
+        self.responses.update(zip(self.HOSTS, (
+            (200, self.RSS.format(tag=self.TAG + "別")),
+            (200, "<rss><channel /></rss>"), (503, ""),
+        )))
+        with self.assertNoLogs("scope-tests", "WARNING"):
+            self.assertEqual(await self.plugin._fetch_hashtag_tweets(self.TAG), [])
+        self.assertEqual(self.requested, list(self.HOSTS))
+        self.assertNotIn("cooldown", self.plugin._feed_hosts()[self.HOSTS[0]])
+
+    def test_legacy_default_upgrades_and_custom_order_is_preserved(self):
+        old_default = [
+            f"https://{host}/search/rss?f=tweets&q={{query}}"
+            for host in ("nitter.kareem.one", "nitter.meowing.monster", "nitter.pp.ua", "nitter.netbub.com")
+        ]
+        for legacy, expected in (
+            (old_default, ["ruf.st", "nitter.mie.foundation"]),
+            (self.templates[::-1], list(reversed(self.HOSTS))),
+        ):
+            with self.subTest(expected=expected):
+                self.plugin.config = {"source_config": {
+                    "hashtag_search_urls": [], "hashtag_search_url": legacy[0],
+                    "hashtag_search_fallback_urls": legacy[1:],
+                }}
+                self.assertTrue(self.plugin._migrate_grouped_config())
+                self.assertFalse(self.plugin._migrate_grouped_config())
+                urls = self.plugin._get_hashtag_search_urls(self.TAG)
+                self.assertEqual([urlsplit(u).hostname for u in urls], expected)
 
 
 class QuoteFallbackTests(unittest.IsolatedAsyncioTestCase):

@@ -4203,21 +4203,23 @@
         "type": "bool",
         "default": true
       },
+      "hashtag_search_urls": {
+        "description": "标签搜索源（按顺序尝试）",
+        "type": "list",
+        "default": [],
+        "hint": "列表第一项为主源，其余按顺序回退。每项须含 {query}，插件会替换为编码后的 #标签。留空恢复内置公共源，无需密钥，可能限流。只填一项时不回退。"
+      },
       "hashtag_search_url": {
-        "description": "标签搜索 RSS 接口地址",
+        "description": "旧版标签搜索主源",
         "type": "string",
-        "default": "https://nitter.kareem.one/search/rss?f=tweets&q={query}",
-        "hint": "默认使用公开 Nitter 搜索 RSS，无需密钥。{query} 自动替换为编码后的 #标签；留空也使用默认源。也可填写自建 RSSHub 搜索 URL。公共实例可能限流或停用。"
+        "default": "",
+        "invisible": true
       },
       "hashtag_search_fallback_urls": {
-        "description": "标签搜索回退源（按顺序尝试）",
+        "description": "旧版标签搜索回退源",
         "type": "list",
-        "default": [
-          "https://nitter.meowing.monster/search/rss?f=tweets&q={query}",
-          "https://nitter.pp.ua/search/rss?f=tweets&q={query}",
-          "https://nitter.netbub.com/search/rss?f=tweets&q={query}"
-        ],
-        "hint": "主源失败后按列表顺序回退。预选 meowing.monster、pp.ua、netbub.com；后两者当前出口可能遇到 403。均需含 {query}。可增删或调整顺序，清空列表关闭回退。"
+        "default": [],
+        "invisible": true
       },
       "http_proxy": {
         "description": "HTTP/HTTPS 代理地址（可选）",
