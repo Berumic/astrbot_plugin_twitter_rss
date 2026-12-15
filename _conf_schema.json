@@ -43,15 +43,15 @@
               "account": {
                 "description": "账号",
                 "type": "string",
-                "default": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]",
+                "default": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]",
                 "options": [
-                  "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]",
-                  "oisiinira",
+                  "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]",
+                  "oisiinira [疑似不存在或暂不可用]",
                   "nipeira",
                   "tttlr_",
                   "Kanaecookie",
-                  "ekureea",
-                  "she_is_wired",
+                  "ekureea [疑似不存在或暂不可用]",
+                  "she_is_wired [已修改: 转推:不推送]",
                   "H_H4NACH2_",
                   "sei_umehara",
                   "shhhInOvaaa",
@@ -68,14 +68,14 @@
                   "rkgksakana",
                   "Shiguren_39",
                   "eluthel1",
-                  "chokopaaa",
+                  "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]",
                   "ten_o__o",
-                  "YY749649883736",
+                  "YY749649883736 [疑似不存在或暂不可用]",
                   "mitukineu",
                   "hosiumix",
-                  "nanahira",
+                  "nanahira [已修改: 转推:不推送,引用转推:不推送]",
                   "ul0ux",
-                  "cho_v_ko",
+                  "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]",
                   "Creep41347922",
                   "sana_natori",
                   "eluthel",
@@ -86,11 +86,28 @@
                   "1229Noniha4",
                   "mone_shiratsuyu",
                   "tabi_0v0",
-                  "medexiti2000",
+                  "medexiti2000 [疑似不存在或暂不可用]",
                   "mame_berry_",
                   "goshichi_shoji",
                   "lodazheng",
-                  "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "realmiro_",
+                  "dayoon292",
+                  "shinnkuroshita",
+                  "Memurooooo_",
+                  "zuyngy2",
+                  "Haru57928031 [疑似不存在或暂不可用]",
+                  "m_ydayo",
+                  "k_kari",
+                  "Kanicreampome [疑似不存在或暂不可用]",
+                  "kkisapnn",
+                  "6rocu23",
+                  "yumegumitea",
+                  "IV70311741",
+                  "uenomigi",
+                  "Nakkar7",
+                  "manakkoh___",
+                  "summer_or_lily",
+                  "MoonPoTATokkk"
                 ]
               },
               "ov__munel__push_retweet": {
@@ -104,7 +121,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]"
+                }
+              },
+              "ov__munel__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]"
                 }
               },
               "ov__munel__push_reply": {
@@ -118,7 +149,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]"
                 }
               },
               "ov__munel__push_text": {
@@ -132,7 +163,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]"
                 }
               },
               "ov__munel__push_image": {
@@ -146,7 +177,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送] [疑似不存在或暂不可用]"
                 }
               },
               "ov_oisiinira__push_retweet": {
@@ -160,7 +191,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "oisiinira"
+                  "account_switches.account": "oisiinira [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_oisiinira__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "oisiinira [疑似不存在或暂不可用]"
                 }
               },
               "ov_oisiinira__push_reply": {
@@ -174,7 +219,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "oisiinira"
+                  "account_switches.account": "oisiinira [疑似不存在或暂不可用]"
                 }
               },
               "ov_oisiinira__push_text": {
@@ -188,7 +233,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "oisiinira"
+                  "account_switches.account": "oisiinira [疑似不存在或暂不可用]"
                 }
               },
               "ov_oisiinira__push_image": {
@@ -202,11 +247,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "oisiinira"
+                  "account_switches.account": "oisiinira [疑似不存在或暂不可用]"
                 }
               },
               "ov_nipeira__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "nipeira"
+                }
+              },
+              "ov_nipeira__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -275,6 +334,20 @@
                   "account_switches.account": "tttlr_"
                 }
               },
+              "ov_tttlr___push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "tttlr_"
+                }
+              },
               "ov_tttlr___push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -319,6 +392,20 @@
               },
               "ov_Kanaecookie__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Kanaecookie"
+                }
+              },
+              "ov_Kanaecookie__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -384,7 +471,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "ekureea"
+                  "account_switches.account": "ekureea [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_ekureea__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "ekureea [疑似不存在或暂不可用]"
                 }
               },
               "ov_ekureea__push_reply": {
@@ -398,7 +499,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "ekureea"
+                  "account_switches.account": "ekureea [疑似不存在或暂不可用]"
                 }
               },
               "ov_ekureea__push_text": {
@@ -412,7 +513,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "ekureea"
+                  "account_switches.account": "ekureea [疑似不存在或暂不可用]"
                 }
               },
               "ov_ekureea__push_image": {
@@ -426,7 +527,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "ekureea"
+                  "account_switches.account": "ekureea [疑似不存在或暂不可用]"
                 }
               },
               "ov_she_is_wired__push_retweet": {
@@ -440,7 +541,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "she_is_wired"
+                  "account_switches.account": "she_is_wired [已修改: 转推:不推送]"
+                }
+              },
+              "ov_she_is_wired__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "she_is_wired [已修改: 转推:不推送]"
                 }
               },
               "ov_she_is_wired__push_reply": {
@@ -454,7 +569,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "she_is_wired"
+                  "account_switches.account": "she_is_wired [已修改: 转推:不推送]"
                 }
               },
               "ov_she_is_wired__push_text": {
@@ -468,7 +583,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "she_is_wired"
+                  "account_switches.account": "she_is_wired [已修改: 转推:不推送]"
                 }
               },
               "ov_she_is_wired__push_image": {
@@ -482,11 +597,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "she_is_wired"
+                  "account_switches.account": "she_is_wired [已修改: 转推:不推送]"
                 }
               },
               "ov_H_H4NACH2___push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "H_H4NACH2_"
+                }
+              },
+              "ov_H_H4NACH2___push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -555,6 +684,20 @@
                   "account_switches.account": "sei_umehara"
                 }
               },
+              "ov_sei_umehara__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "sei_umehara"
+                }
+              },
               "ov_sei_umehara__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -599,6 +742,20 @@
               },
               "ov_shhhInOvaaa__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shhhInOvaaa"
+                }
+              },
+              "ov_shhhInOvaaa__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -667,6 +824,20 @@
                   "account_switches.account": "koronothu"
                 }
               },
+              "ov_koronothu__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "koronothu"
+                }
+              },
               "ov_koronothu__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -711,6 +882,20 @@
               },
               "ov_zane290__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "zane290"
+                }
+              },
+              "ov_zane290__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -779,6 +964,20 @@
                   "account_switches.account": "1mop1cs"
                 }
               },
+              "ov_1mop1cs__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "1mop1cs"
+                }
+              },
               "ov_1mop1cs__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -823,6 +1022,20 @@
               },
               "ov_valiant_d69__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "valiant_d69"
+                }
+              },
+              "ov_valiant_d69__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -891,6 +1104,20 @@
                   "account_switches.account": "kanato_345"
                 }
               },
+              "ov_kanato_345__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "kanato_345"
+                }
+              },
               "ov_kanato_345__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -935,6 +1162,20 @@
               },
               "ov_may_chatte__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_may_chatte__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1003,6 +1244,20 @@
                   "account_switches.account": "rrrron_ri"
                 }
               },
+              "ov_rrrron_ri__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "rrrron_ri"
+                }
+              },
               "ov_rrrron_ri__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1047,6 +1302,20 @@
               },
               "ov_sofw0__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "sofw0"
+                }
+              },
+              "ov_sofw0__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1115,6 +1384,20 @@
                   "account_switches.account": "yumenkmc"
                 }
               },
+              "ov_yumenkmc__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "yumenkmc"
+                }
+              },
               "ov_yumenkmc__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1159,6 +1442,20 @@
               },
               "ov_Koyansuee__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Koyansuee"
+                }
+              },
+              "ov_Koyansuee__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1227,6 +1524,20 @@
                   "account_switches.account": "rkgksakana"
                 }
               },
+              "ov_rkgksakana__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "rkgksakana"
+                }
+              },
               "ov_rkgksakana__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1271,6 +1582,20 @@
               },
               "ov_Shiguren_39__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Shiguren_39"
+                }
+              },
+              "ov_Shiguren_39__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1339,6 +1664,20 @@
                   "account_switches.account": "eluthel1"
                 }
               },
+              "ov_eluthel1__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "eluthel1"
+                }
+              },
               "ov_eluthel1__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1392,7 +1731,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "chokopaaa"
+                  "account_switches.account": "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]"
+                }
+              },
+              "ov_chokopaaa__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]"
                 }
               },
               "ov_chokopaaa__push_reply": {
@@ -1406,7 +1759,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "chokopaaa"
+                  "account_switches.account": "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]"
                 }
               },
               "ov_chokopaaa__push_text": {
@@ -1420,7 +1773,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "chokopaaa"
+                  "account_switches.account": "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]"
                 }
               },
               "ov_chokopaaa__push_image": {
@@ -1434,11 +1787,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "chokopaaa"
+                  "account_switches.account": "chokopaaa [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送]"
                 }
               },
               "ov_ten_o__o__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "ten_o__o"
+                }
+              },
+              "ov_ten_o__o__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1504,7 +1871,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "YY749649883736"
+                  "account_switches.account": "YY749649883736 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_YY749649883736__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "YY749649883736 [疑似不存在或暂不可用]"
                 }
               },
               "ov_YY749649883736__push_reply": {
@@ -1518,7 +1899,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "YY749649883736"
+                  "account_switches.account": "YY749649883736 [疑似不存在或暂不可用]"
                 }
               },
               "ov_YY749649883736__push_text": {
@@ -1532,7 +1913,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "YY749649883736"
+                  "account_switches.account": "YY749649883736 [疑似不存在或暂不可用]"
                 }
               },
               "ov_YY749649883736__push_image": {
@@ -1546,11 +1927,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "YY749649883736"
+                  "account_switches.account": "YY749649883736 [疑似不存在或暂不可用]"
                 }
               },
               "ov_mitukineu__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "mitukineu"
+                }
+              },
+              "ov_mitukineu__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1619,6 +2014,20 @@
                   "account_switches.account": "hosiumix"
                 }
               },
+              "ov_hosiumix__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "hosiumix"
+                }
+              },
               "ov_hosiumix__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1672,7 +2081,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "nanahira"
+                  "account_switches.account": "nanahira [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_nanahira__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "nanahira [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_nanahira__push_reply": {
@@ -1686,7 +2109,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "nanahira"
+                  "account_switches.account": "nanahira [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_nanahira__push_text": {
@@ -1700,7 +2123,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "nanahira"
+                  "account_switches.account": "nanahira [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_nanahira__push_image": {
@@ -1714,11 +2137,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "nanahira"
+                  "account_switches.account": "nanahira [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_ul0ux__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "ul0ux"
+                }
+              },
+              "ov_ul0ux__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1784,7 +2221,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "cho_v_ko"
+                  "account_switches.account": "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_cho_v_ko__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_cho_v_ko__push_reply": {
@@ -1798,7 +2249,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "cho_v_ko"
+                  "account_switches.account": "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_cho_v_ko__push_text": {
@@ -1812,7 +2263,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "cho_v_ko"
+                  "account_switches.account": "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_cho_v_ko__push_image": {
@@ -1826,11 +2277,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "cho_v_ko"
+                  "account_switches.account": "cho_v_ko [已修改: 转推:不推送,引用转推:不推送]"
                 }
               },
               "ov_Creep41347922__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Creep41347922"
+                }
+              },
+              "ov_Creep41347922__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -1899,6 +2364,20 @@
                   "account_switches.account": "sana_natori"
                 }
               },
+              "ov_sana_natori__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "sana_natori"
+                }
+              },
               "ov_sana_natori__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -1943,6 +2422,20 @@
               },
               "ov_eluthel__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "eluthel"
+                }
+              },
+              "ov_eluthel__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2011,6 +2504,20 @@
                   "account_switches.account": "LuoSiPredator"
                 }
               },
+              "ov_LuoSiPredator__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LuoSiPredator"
+                }
+              },
               "ov_LuoSiPredator__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2055,6 +2562,20 @@
               },
               "ov_shioc621__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shioc621"
+                }
+              },
+              "ov_shioc621__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2123,6 +2644,20 @@
                   "account_switches.account": "2299_1100"
                 }
               },
+              "ov_2299_1100__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "2299_1100"
+                }
+              },
               "ov_2299_1100__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2167,6 +2702,20 @@
               },
               "ov_siromiso555__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "siromiso555"
+                }
+              },
+              "ov_siromiso555__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2235,6 +2784,20 @@
                   "account_switches.account": "1229Noniha4"
                 }
               },
+              "ov_1229Noniha4__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "1229Noniha4"
+                }
+              },
               "ov_1229Noniha4__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2279,6 +2842,20 @@
               },
               "ov_mone_shiratsuyu__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "mone_shiratsuyu"
+                }
+              },
+              "ov_mone_shiratsuyu__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2347,6 +2924,20 @@
                   "account_switches.account": "tabi_0v0"
                 }
               },
+              "ov_tabi_0v0__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "tabi_0v0"
+                }
+              },
               "ov_tabi_0v0__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2400,7 +2991,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "medexiti2000"
+                  "account_switches.account": "medexiti2000 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_medexiti2000__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "medexiti2000 [疑似不存在或暂不可用]"
                 }
               },
               "ov_medexiti2000__push_reply": {
@@ -2414,7 +3019,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "medexiti2000"
+                  "account_switches.account": "medexiti2000 [疑似不存在或暂不可用]"
                 }
               },
               "ov_medexiti2000__push_text": {
@@ -2428,7 +3033,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "medexiti2000"
+                  "account_switches.account": "medexiti2000 [疑似不存在或暂不可用]"
                 }
               },
               "ov_medexiti2000__push_image": {
@@ -2442,11 +3047,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "medexiti2000"
+                  "account_switches.account": "medexiti2000 [疑似不存在或暂不可用]"
                 }
               },
               "ov_mame_berry___push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "mame_berry_"
+                }
+              },
+              "ov_mame_berry___push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2515,6 +3134,20 @@
                   "account_switches.account": "goshichi_shoji"
                 }
               },
+              "ov_goshichi_shoji__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "goshichi_shoji"
+                }
+              },
               "ov_goshichi_shoji__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2571,6 +3204,20 @@
                   "account_switches.account": "lodazheng"
                 }
               },
+              "ov_lodazheng__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "lodazheng"
+                }
+              },
               "ov_lodazheng__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -2613,7 +3260,7 @@
                   "account_switches.account": "lodazheng"
                 }
               },
-              "ov_#桃源郷屋さん__push_retweet": {
+              "ov_realmiro___push_retweet": {
                 "description": "转推 (RT)",
                 "type": "string",
                 "default": "默认",
@@ -2624,10 +3271,24 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "realmiro_"
                 }
               },
-              "ov_#桃源郷屋さん__push_reply": {
+              "ov_realmiro___push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "realmiro_"
+                }
+              },
+              "ov_realmiro___push_reply": {
                 "description": "回复",
                 "type": "string",
                 "default": "默认",
@@ -2638,10 +3299,10 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "realmiro_"
                 }
               },
-              "ov_#桃源郷屋さん__push_text": {
+              "ov_realmiro___push_text": {
                 "description": "纯文字",
                 "type": "string",
                 "default": "默认",
@@ -2652,10 +3313,10 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "realmiro_"
                 }
               },
-              "ov_#桃源郷屋さん__push_image": {
+              "ov_realmiro___push_image": {
                 "description": "图片",
                 "type": "string",
                 "default": "默认",
@@ -2666,10 +3327,24 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "realmiro_"
                 }
               },
-              "ov__munel__push_quote_retweet": {
+              "ov_dayoon292__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "dayoon292"
+                }
+              },
+              "ov_dayoon292__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2680,10 +3355,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "_munel [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "dayoon292"
                 }
               },
-              "ov_oisiinira__push_quote_retweet": {
+              "ov_dayoon292__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "dayoon292"
+                }
+              },
+              "ov_dayoon292__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "dayoon292"
+                }
+              },
+              "ov_dayoon292__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "dayoon292"
+                }
+              },
+              "ov_shinnkuroshita__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shinnkuroshita"
+                }
+              },
+              "ov_shinnkuroshita__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2694,10 +3425,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "oisiinira"
+                  "account_switches.account": "shinnkuroshita"
                 }
               },
-              "ov_nipeira__push_quote_retweet": {
+              "ov_shinnkuroshita__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shinnkuroshita"
+                }
+              },
+              "ov_shinnkuroshita__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shinnkuroshita"
+                }
+              },
+              "ov_shinnkuroshita__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shinnkuroshita"
+                }
+              },
+              "ov_Memurooooo___push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Memurooooo_"
+                }
+              },
+              "ov_Memurooooo___push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2708,10 +3495,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "nipeira"
+                  "account_switches.account": "Memurooooo_"
                 }
               },
-              "ov_tttlr___push_quote_retweet": {
+              "ov_Memurooooo___push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Memurooooo_"
+                }
+              },
+              "ov_Memurooooo___push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Memurooooo_"
+                }
+              },
+              "ov_Memurooooo___push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Memurooooo_"
+                }
+              },
+              "ov_zuyngy2__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "zuyngy2"
+                }
+              },
+              "ov_zuyngy2__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2722,10 +3565,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "tttlr_"
+                  "account_switches.account": "zuyngy2"
                 }
               },
-              "ov_Kanaecookie__push_quote_retweet": {
+              "ov_zuyngy2__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "zuyngy2"
+                }
+              },
+              "ov_zuyngy2__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "zuyngy2"
+                }
+              },
+              "ov_zuyngy2__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "zuyngy2"
+                }
+              },
+              "ov_Haru57928031__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Haru57928031 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Haru57928031__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2736,10 +3635,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "Kanaecookie"
+                  "account_switches.account": "Haru57928031 [疑似不存在或暂不可用]"
                 }
               },
-              "ov_ekureea__push_quote_retweet": {
+              "ov_Haru57928031__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Haru57928031 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Haru57928031__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Haru57928031 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Haru57928031__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Haru57928031 [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_m_ydayo__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "m_ydayo"
+                }
+              },
+              "ov_m_ydayo__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2750,10 +3705,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "ekureea"
+                  "account_switches.account": "m_ydayo"
                 }
               },
-              "ov_she_is_wired__push_quote_retweet": {
+              "ov_m_ydayo__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "m_ydayo"
+                }
+              },
+              "ov_m_ydayo__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "m_ydayo"
+                }
+              },
+              "ov_m_ydayo__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "m_ydayo"
+                }
+              },
+              "ov_k_kari__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "k_kari"
+                }
+              },
+              "ov_k_kari__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2764,10 +3775,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "she_is_wired"
+                  "account_switches.account": "k_kari"
                 }
               },
-              "ov_H_H4NACH2___push_quote_retweet": {
+              "ov_k_kari__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "k_kari"
+                }
+              },
+              "ov_k_kari__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "k_kari"
+                }
+              },
+              "ov_k_kari__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "k_kari"
+                }
+              },
+              "ov_Kanicreampome__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Kanicreampome [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Kanicreampome__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2778,10 +3845,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "H_H4NACH2_"
+                  "account_switches.account": "Kanicreampome [疑似不存在或暂不可用]"
                 }
               },
-              "ov_sei_umehara__push_quote_retweet": {
+              "ov_Kanicreampome__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Kanicreampome [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Kanicreampome__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Kanicreampome [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_Kanicreampome__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Kanicreampome [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_kkisapnn__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "kkisapnn"
+                }
+              },
+              "ov_kkisapnn__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2792,10 +3915,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "sei_umehara"
+                  "account_switches.account": "kkisapnn"
                 }
               },
-              "ov_shhhInOvaaa__push_quote_retweet": {
+              "ov_kkisapnn__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "kkisapnn"
+                }
+              },
+              "ov_kkisapnn__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "kkisapnn"
+                }
+              },
+              "ov_kkisapnn__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "kkisapnn"
+                }
+              },
+              "ov_6rocu23__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "6rocu23"
+                }
+              },
+              "ov_6rocu23__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2806,10 +3985,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "shhhInOvaaa"
+                  "account_switches.account": "6rocu23"
                 }
               },
-              "ov_koronothu__push_quote_retweet": {
+              "ov_6rocu23__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "6rocu23"
+                }
+              },
+              "ov_6rocu23__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "6rocu23"
+                }
+              },
+              "ov_6rocu23__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "6rocu23"
+                }
+              },
+              "ov_yumegumitea__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "yumegumitea"
+                }
+              },
+              "ov_yumegumitea__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2820,10 +4055,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "koronothu"
+                  "account_switches.account": "yumegumitea"
                 }
               },
-              "ov_zane290__push_quote_retweet": {
+              "ov_yumegumitea__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "yumegumitea"
+                }
+              },
+              "ov_yumegumitea__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "yumegumitea"
+                }
+              },
+              "ov_yumegumitea__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "yumegumitea"
+                }
+              },
+              "ov_IV70311741__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "IV70311741"
+                }
+              },
+              "ov_IV70311741__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2834,10 +4125,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "zane290"
+                  "account_switches.account": "IV70311741"
                 }
               },
-              "ov_1mop1cs__push_quote_retweet": {
+              "ov_IV70311741__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "IV70311741"
+                }
+              },
+              "ov_IV70311741__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "IV70311741"
+                }
+              },
+              "ov_IV70311741__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "IV70311741"
+                }
+              },
+              "ov_uenomigi__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "uenomigi"
+                }
+              },
+              "ov_uenomigi__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2848,10 +4195,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "1mop1cs"
+                  "account_switches.account": "uenomigi"
                 }
               },
-              "ov_valiant_d69__push_quote_retweet": {
+              "ov_uenomigi__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "uenomigi"
+                }
+              },
+              "ov_uenomigi__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "uenomigi"
+                }
+              },
+              "ov_uenomigi__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "uenomigi"
+                }
+              },
+              "ov_Nakkar7__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Nakkar7"
+                }
+              },
+              "ov_Nakkar7__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2862,10 +4265,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "valiant_d69"
+                  "account_switches.account": "Nakkar7"
                 }
               },
-              "ov_kanato_345__push_quote_retweet": {
+              "ov_Nakkar7__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Nakkar7"
+                }
+              },
+              "ov_Nakkar7__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Nakkar7"
+                }
+              },
+              "ov_Nakkar7__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "Nakkar7"
+                }
+              },
+              "ov_manakkoh_____push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "manakkoh___"
+                }
+              },
+              "ov_manakkoh_____push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2876,10 +4335,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "kanato_345"
+                  "account_switches.account": "manakkoh___"
                 }
               },
-              "ov_may_chatte__push_quote_retweet": {
+              "ov_manakkoh_____push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "manakkoh___"
+                }
+              },
+              "ov_manakkoh_____push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "manakkoh___"
+                }
+              },
+              "ov_manakkoh_____push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "manakkoh___"
+                }
+              },
+              "ov_summer_or_lily__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "summer_or_lily"
+                }
+              },
+              "ov_summer_or_lily__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2890,10 +4405,66 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "may_chatte"
+                  "account_switches.account": "summer_or_lily"
                 }
               },
-              "ov_rrrron_ri__push_quote_retweet": {
+              "ov_summer_or_lily__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "summer_or_lily"
+                }
+              },
+              "ov_summer_or_lily__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "summer_or_lily"
+                }
+              },
+              "ov_summer_or_lily__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "summer_or_lily"
+                }
+              },
+              "ov_MoonPoTATokkk__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "MoonPoTATokkk"
+                }
+              },
+              "ov_MoonPoTATokkk__push_quote_retweet": {
                 "description": "引用转推",
                 "type": "string",
                 "default": "默认",
@@ -2904,11 +4475,11 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "rrrron_ri"
+                  "account_switches.account": "MoonPoTATokkk"
                 }
               },
-              "ov_sofw0__push_quote_retweet": {
-                "description": "引用转推",
+              "ov_MoonPoTATokkk__push_reply": {
+                "description": "回复",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2918,11 +4489,11 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "sofw0"
+                  "account_switches.account": "MoonPoTATokkk"
                 }
               },
-              "ov_yumenkmc__push_quote_retweet": {
-                "description": "引用转推",
+              "ov_MoonPoTATokkk__push_text": {
+                "description": "纯文字",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2932,11 +4503,11 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "yumenkmc"
+                  "account_switches.account": "MoonPoTATokkk"
                 }
               },
-              "ov_Koyansuee__push_quote_retweet": {
-                "description": "引用转推",
+              "ov_MoonPoTATokkk__push_image": {
+                "description": "图片",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -2946,371 +4517,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "Koyansuee"
-                }
-              },
-              "ov_rkgksakana__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "rkgksakana"
-                }
-              },
-              "ov_Shiguren_39__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "Shiguren_39"
-                }
-              },
-              "ov_eluthel1__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "eluthel1"
-                }
-              },
-              "ov_chokopaaa__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "chokopaaa"
-                }
-              },
-              "ov_ten_o__o__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "ten_o__o"
-                }
-              },
-              "ov_YY749649883736__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "YY749649883736"
-                }
-              },
-              "ov_mitukineu__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "mitukineu"
-                }
-              },
-              "ov_hosiumix__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "hosiumix"
-                }
-              },
-              "ov_nanahira__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "nanahira"
-                }
-              },
-              "ov_ul0ux__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "ul0ux"
-                }
-              },
-              "ov_cho_v_ko__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "cho_v_ko"
-                }
-              },
-              "ov_Creep41347922__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "Creep41347922"
-                }
-              },
-              "ov_sana_natori__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "sana_natori"
-                }
-              },
-              "ov_eluthel__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "eluthel"
-                }
-              },
-              "ov_LuoSiPredator__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "LuoSiPredator"
-                }
-              },
-              "ov_shioc621__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "shioc621"
-                }
-              },
-              "ov_2299_1100__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "2299_1100"
-                }
-              },
-              "ov_siromiso555__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "siromiso555"
-                }
-              },
-              "ov_1229Noniha4__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "1229Noniha4"
-                }
-              },
-              "ov_mone_shiratsuyu__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "mone_shiratsuyu"
-                }
-              },
-              "ov_tabi_0v0__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "tabi_0v0"
-                }
-              },
-              "ov_medexiti2000__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "medexiti2000"
-                }
-              },
-              "ov_mame_berry___push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "mame_berry_"
-                }
-              },
-              "ov_goshichi_shoji__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "goshichi_shoji"
-                }
-              },
-              "ov_lodazheng__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "lodazheng"
-                }
-              },
-              "ov_#桃源郷屋さん__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "MoonPoTATokkk"
                 }
               }
             }
@@ -3369,17 +4576,6 @@
             "type": "bool",
             "default": true,
             "hint": "开启后，每天在全局设定时间点将本群订阅账号过去24小时的推文整理为精选新闻长图推送到本群。"
-          },
-          "send_original_images": {
-            "description": "本群：推送时发送附带图片原图",
-            "type": "string",
-            "options": [
-              "默认（跟随全局）",
-              "发送原图",
-              "不发送原图"
-            ],
-            "default": "默认（跟随全局）",
-            "hint": "覆盖全局原图开关；默认跟随全局设置。"
           }
         }
       },
@@ -3423,16 +4619,33 @@
                 "default": "dayoon292",
                 "options": [
                   "dayoon292",
-                  "omochinoie",
+                  "omochinoie [疑似不存在或暂不可用]",
                   "HlRA__Shine",
                   "shioc621",
                   "shinra__bansho",
                   "ProjMoonStudio [已修改: 图片:直接推送]",
-                  "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "may_chatte",
+                  "maimai_official",
+                  "chunithm",
+                  "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
                 ]
               },
               "ov_dayoon292__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "dayoon292"
+                }
+              },
+              "ov_dayoon292__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -3498,7 +4711,21 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "omochinoie"
+                  "account_switches.account": "omochinoie [疑似不存在或暂不可用]"
+                }
+              },
+              "ov_omochinoie__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "omochinoie [疑似不存在或暂不可用]"
                 }
               },
               "ov_omochinoie__push_reply": {
@@ -3512,7 +4739,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "omochinoie"
+                  "account_switches.account": "omochinoie [疑似不存在或暂不可用]"
                 }
               },
               "ov_omochinoie__push_text": {
@@ -3526,7 +4753,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "omochinoie"
+                  "account_switches.account": "omochinoie [疑似不存在或暂不可用]"
                 }
               },
               "ov_omochinoie__push_image": {
@@ -3540,11 +4767,25 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "omochinoie"
+                  "account_switches.account": "omochinoie [疑似不存在或暂不可用]"
                 }
               },
               "ov_HlRA__Shine__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "HlRA__Shine"
+                }
+              },
+              "ov_HlRA__Shine__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -3613,6 +4854,20 @@
                   "account_switches.account": "shioc621"
                 }
               },
+              "ov_shioc621__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shioc621"
+                }
+              },
               "ov_shioc621__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -3657,6 +4912,20 @@
               },
               "ov_shinra__bansho__push_retweet": {
                 "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "shinra__bansho"
+                }
+              },
+              "ov_shinra__bansho__push_quote_retweet": {
+                "description": "引用转推",
                 "type": "string",
                 "default": "默认",
                 "options": [
@@ -3725,6 +4994,20 @@
                   "account_switches.account": "ProjMoonStudio [已修改: 图片:直接推送]"
                 }
               },
+              "ov_ProjMoonStudio__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "ProjMoonStudio [已修改: 图片:直接推送]"
+                }
+              },
               "ov_ProjMoonStudio__push_reply": {
                 "description": "回复",
                 "type": "string",
@@ -3767,6 +5050,387 @@
                   "account_switches.account": "ProjMoonStudio [已修改: 图片:直接推送]"
                 }
               },
+              "ov_may_chatte__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_may_chatte__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_may_chatte__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_may_chatte__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_may_chatte__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "may_chatte"
+                }
+              },
+              "ov_maimai_official__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "maimai_official"
+                }
+              },
+              "ov_maimai_official__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "maimai_official"
+                }
+              },
+              "ov_maimai_official__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "maimai_official"
+                }
+              },
+              "ov_maimai_official__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "maimai_official"
+                }
+              },
+              "ov_maimai_official__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "maimai_official"
+                }
+              },
+              "ov_chunithm__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chunithm"
+                }
+              },
+              "ov_chunithm__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chunithm"
+                }
+              },
+              "ov_chunithm__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chunithm"
+                }
+              },
+              "ov_chunithm__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chunithm"
+                }
+              },
+              "ov_chunithm__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "chunithm"
+                }
+              },
+              "ov_LimbusCompany_B__push_retweet": {
+                "description": "转推 (RT)",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_LimbusCompany_B__push_quote_retweet": {
+                "description": "引用转推",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_LimbusCompany_B__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_LimbusCompany_B__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              },
+              "ov_LimbusCompany_B__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "LimbusCompany_B [已修改: 转推:不推送,引用转推:不推送]"
+                }
+              }
+            }
+          },
+          "enable_vision_tag_filter": {
+            "description": "启用本群图片视觉标签过滤",
+            "type": "bool",
+            "default": true,
+            "hint": "开启后，本群订阅的含图推文将按下方设置的本群专属标签规则进行过滤。"
+          },
+          "must_include_image_tags": {
+            "description": "本群图片【必须包含】标签列表（全部命中才通过）",
+            "type": "list",
+            "default": [
+              "二次元"
+            ],
+            "hint": "图片必须【同时包含】此列表中的所有标签才允许推送到本群（留空则不限制）。"
+          },
+          "any_include_image_tags": {
+            "description": "本群图片【其他任意】标签列表（匹配到一条即通过）",
+            "type": "list",
+            "default": [
+              "插画",
+              "美少女",
+              "萝莉",
+              "立绘",
+              "动漫角色"
+            ],
+            "hint": "在满足必须包含标签的前提下，图片只需【匹配到此列表中的任意一条】标签即通过（留空则不限制）。"
+          },
+          "exclude_image_tags": {
+            "description": "本群图片【禁止包含】标签列表（命中任一即拦截）",
+            "type": "list",
+            "default": [
+              "NSFW",
+              "血腥暴力",
+              "广告二维码",
+              "纯文字聊天截图"
+            ],
+            "hint": "只要视觉模型识别到图片包含此列表中任意一个标签，则不对本群推送。"
+          },
+          "enable_text_ai_filter": {
+            "description": "启用本群 AI 文本价值判断",
+            "type": "bool",
+            "default": true,
+            "hint": "开启后，对纯文本推文（或未开启图片直接放行时）调用文本模型判断是否值得推送到本群。"
+          },
+          "text_filter_prompt": {
+            "description": "本群推文价值判断提示词",
+            "type": "text",
+            "default": "请判断这条推文是否值得推送：重要动态、有趣创作、高质量作品分享值得推送；纯广告、无意义水帖不值得推送。",
+            "hint": "本群专属的文本推文筛选标准。"
+          },
+          "enable_daily_digest": {
+            "description": "向本群推送每日24小时精选新闻长图",
+            "type": "bool",
+            "default": true,
+            "hint": "开启后，每天在全局设定时间点将本群订阅账号过去24小时的推文整理为精选新闻长图推送到本群。"
+          }
+        }
+      },
+      "group_rule_2": {
+        "name": "群聊独立订阅与标签配置 (摸摸捏)",
+        "hint": "为单个群聊独立配置订阅账号和图片/文本过滤规则",
+        "display_item": "group_name",
+        "hide_hint_in_list": true,
+        "items": {
+          "group_name": {
+            "description": "群聊备注名称",
+            "type": "string",
+            "default": "未命名群聊",
+            "hint": "方便在配置列表中区分不同群聊的名称（例如：插画一群、资讯二群）。"
+          },
+          "target_umo": {
+            "description": "群聊会话 ID (unified_msg_origin 或纯数字群号)",
+            "type": "string",
+            "default": "",
+            "hint": "在目标群聊中发送 /tw sub 即可自动绑定！也可手动填写完整会话 ID（如 aiocqhttp:GroupMessage:123456789）或直接填 QQ 群号（如 123456789）。"
+          },
+          "twitter_accounts": {
+            "description": "本群订阅的推特账号列表",
+            "type": "list",
+            "default": [],
+            "hint": "本群独立订阅的推特用户名（无需带 @，如 rasra25、tyrant_madoromi、dayoon292）。"
+          },
+          "twitter_hashtags": {
+            "description": "本群订阅的推特标签列表",
+            "type": "list",
+            "default": [],
+            "hint": "按 #标签 搜索不限账号的推文，例如 原神、ブルアカ，可省略 #。需配置标签搜索 RSS 接口；与图片 AI 筛选标签不同。"
+          },
+          "account_switches": {
+            "description": "单账号独立推送开关",
+            "type": "object",
+            "items": {
+              "account": {
+                "description": "账号",
+                "type": "string",
+                "default": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]",
+                "options": [
+                  "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
+                ]
+              },
               "ov_#桃源郷屋さん__push_retweet": {
                 "description": "转推 (RT)",
                 "type": "string",
@@ -3778,133 +5442,7 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
-                }
-              },
-              "ov_#桃源郷屋さん__push_reply": {
-                "description": "回复",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
-                }
-              },
-              "ov_#桃源郷屋さん__push_text": {
-                "description": "纯文字",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
-                }
-              },
-              "ov_#桃源郷屋さん__push_image": {
-                "description": "图片",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
-                }
-              },
-              "ov_dayoon292__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "dayoon292"
-                }
-              },
-              "ov_omochinoie__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "omochinoie"
-                }
-              },
-              "ov_HlRA__Shine__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "HlRA__Shine"
-                }
-              },
-              "ov_shioc621__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "shioc621"
-                }
-              },
-              "ov_shinra__bansho__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "shinra__bansho"
-                }
-              },
-              "ov_ProjMoonStudio__push_quote_retweet": {
-                "description": "引用转推",
-                "type": "string",
-                "default": "默认",
-                "options": [
-                  "默认",
-                  "推送",
-                  "直接推送",
-                  "不推送"
-                ],
-                "condition": {
-                  "account_switches.account": "ProjMoonStudio [已修改: 图片:直接推送]"
+                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
                 }
               },
               "ov_#桃源郷屋さん__push_quote_retweet": {
@@ -3918,7 +5456,49 @@
                   "不推送"
                 ],
                 "condition": {
-                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,回复:不推送,纯文字:不推送]"
+                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
+                }
+              },
+              "ov_#桃源郷屋さん__push_reply": {
+                "description": "回复",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
+                }
+              },
+              "ov_#桃源郷屋さん__push_text": {
+                "description": "纯文字",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
+                }
+              },
+              "ov_#桃源郷屋さん__push_image": {
+                "description": "图片",
+                "type": "string",
+                "default": "默认",
+                "options": [
+                  "默认",
+                  "推送",
+                  "直接推送",
+                  "不推送"
+                ],
+                "condition": {
+                  "account_switches.account": "#桃源郷屋さん [已修改: 转推:不推送,引用转推:不推送,回复:不推送,纯文字:不推送,图片:不推送]"
                 }
               }
             }
@@ -4015,12 +5595,6 @@
         "type": "bool",
         "default": true,
         "hint": "当订阅账号未单独配置【引用转推】开关时，默认按此项决定是否跳过引用转推（开启=默认不推送）。"
-      },
-      "send_original_images": {
-        "description": "全局：推送时发送附带图片原图",
-        "type": "bool",
-        "default": true,
-        "hint": "开启后，推送推文卡片后额外发送推文图片原图；关闭则只发送渲染卡片。"
       }
     }
   },
@@ -4028,6 +5602,32 @@
     "description": "推送样式与链接",
     "type": "object",
     "items": {
+      "tweet_card_theme": {
+        "description": "推文卡片配色主题",
+        "type": "string",
+        "default": "浅色经典",
+        "options": [
+          "浅色经典",
+          "暗夜黑"
+        ],
+        "hint": "设置单条推文卡片的渲染主题：浅色经典（纯白底色）或暗夜黑（X 深蓝灰夜间模式）。"
+      },
+      "enable_japanese_furigana": {
+        "description": "日语原文汉字注音",
+        "type": "bool",
+        "default": true,
+        "hint": "在日语原文与引用推文的汉字上方显示小号平假名或罗马音，正文和话题标签均支持。不修改中文翻译；本地词典不调用 AI，专名及多音字读音可能不准确。纯汉字且无假名的内容不自动注音。"
+      },
+      "japanese_furigana_style": {
+        "description": "日语原文注音样式",
+        "type": "string",
+        "default": "平假名",
+        "options": [
+          "平假名",
+          "罗马音"
+        ],
+        "hint": "开启日语原文汉字注音后生效：在汉字上方显示平假名或赫本式罗马音。正文、话题标签和引用推文使用同一样式。"
+      },
       "include_external_links": {
         "description": "推送时附带站外链接",
         "type": "bool",
@@ -4061,22 +5661,6 @@
         "type": "int",
         "default": 3,
         "hint": "默认 3：当（渲染推文卡片 + 原图）总图片数 > 3（即原图 ≥ 3 张）时触发合并转发。"
-      },
-      "enable_japanese_furigana": {
-        "description": "日语原文汉字注音",
-        "type": "bool",
-        "default": true,
-        "hint": "在日语原文与引用推文的汉字上方显示小号平假名或罗马音，正文和话题标签均支持。不修改中文翻译；本地词典不调用 AI，专名及多音字读音可能不准确。纯汉字且无假名的内容不自动注音。"
-      },
-      "japanese_furigana_style": {
-        "description": "日语原文注音样式",
-        "type": "string",
-        "default": "平假名",
-        "options": [
-          "平假名",
-          "罗马音"
-        ],
-        "hint": "开启日语原文汉字注音后生效：在汉字上方显示平假名或赫本式罗马音。正文、话题标签和引用推文使用同一样式。"
       }
     }
   },
@@ -4161,7 +5745,13 @@
         "description": "同源站订阅抓取间隔秒数（防高频限流）",
         "type": "float",
         "default": 1.5,
-        "hint": "同一源站两次订阅请求开始时间的最小间隔；不同站点可并发。各回退源分别限速，连接超时只短暂冷却失败的站点；429 按 Retry-After 冷却并回退。"
+        "hint": "同一源站两次订阅请求开始时间的最小间隔；不同站点可并发。FxTwitter、FixupX 和 FxTwitter API 共用限速。429 按 Retry-After 冷却并回退。"
+      },
+      "max_video_download_mb": {
+        "description": "单个视频最大下载大小（MB）",
+        "type": "int",
+        "default": 256,
+        "hint": "推文视频超过此大小时保留视频封面但跳过完整视频下载，避免占满缓存和发送接口。"
       },
       "first_run_mark_seen": {
         "description": "首次添加账号时仅记录历史推文不刷屏推送",
@@ -4179,12 +5769,6 @@
           "max": 20,
           "step": 1
         }
-      },
-      "max_video_download_mb": {
-        "description": "单个视频最大下载大小（MB）",
-        "type": "int",
-        "default": 256,
-        "hint": "推文视频超过此大小时保留视频封面但跳过完整视频下载，避免占满缓存和发送接口。"
       }
     }
   },

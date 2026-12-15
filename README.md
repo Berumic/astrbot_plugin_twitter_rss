@@ -89,14 +89,15 @@ AstrBot 的 Twitter / X 订阅插件：按群订阅账号与话题标签，通�
 
 在「订阅源与网络配置 → 标签搜索源（按顺序尝试）」编辑 `hashtag_search_urls`。第一项为主源，之后按列表顺序回退。默认顺序如下。
 
-1. `https://ruf.st/search/rss?f=tweets&q={query}`
+1. `https://search.yahoo.co.jp/realtime/search?p={query}&ei=UTF-8`
 2. `https://nitter.mie.foundation/search/rss?f=tweets&q={query}`
+3. `https://nitter.meowing.monster/search/rss?f=tweets&q={query}`
 
-这两个公共 Nitter RSS 接口免费，无需 API 密钥，没有公布的固定免费额度，可能限流或漏掉部分标签。新增源时填完整 HTTP(S) 地址并保留 `{query}`，插件会替换为编码后的 `#标签`。调整列表顺序即可修改优先级，单项列表只使用一个源，清空列表恢复内置顺序。旧版默认值会自动升级，自定义主源和回退顺序会迁入新列表。
+Yahoo! JAPAN 实时搜索与 Nitter 使用不同的公开搜索入口，均无需 API 密钥。公开源的覆盖范围和可用性会变化。新增源时填完整 HTTP(S) 地址并保留 `{query}`，插件会替换为编码后的 `#标签`。调整列表顺序即可修改优先级，单项列表只使用一个源，清空列表恢复内置顺序。旧版默认值会自动升级，自定义主源和回退顺序会迁入新列表。
 
-主源不可用、超时、限流或返回无效 RSS 时继续回退。有效 RSS 没有精确匹配也会试下一源，但本轮只要有一个源返回有效 RSS，就不会记录「所有搜索源均失败」。
+主源不可用、超时、限流或返回无效 RSS 时继续回退。有效 RSS 没有精确匹配，或 Nitter 返回「Search not found」时，也会试下一源。指定标签执行 `/tw test` 时，命中为空会提示未找到包含完整标签的推文，全部源失败时会提示搜索源不可用。
 
-搜索源须返回 RSS 2.0，条目链接须包含 `/作者/status/推文ID`。也可填自建 RSSHub 的 `/twitter/keyword/{query}`，实例需自行配置搜索认证。普通 FxTwitter 账号时间线接口不支持标签搜索。
+插件直接读取 Yahoo! JAPAN 实时搜索页面中的推文数据。其他搜索源须返回 RSS 2.0，条目链接须包含 `/作者/status/推文ID`。也可填自建 RSSHub 的 `/twitter/keyword/{query}`，实例需自行配置搜索认证。普通 FxTwitter 账号时间线接口不支持标签搜索。
 
 标签结果沿用本群推送策略、AI 筛选和已读规则，也会纳入本群日报。
 

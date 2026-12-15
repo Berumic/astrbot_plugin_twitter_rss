@@ -31,7 +31,7 @@
       rgba(var(--theme-mid-rgb, 255, 255, 255), 0.28) 50%,
       rgba(var(--theme-end-rgb, 235, 228, 255), 0.58) 100%
     );
-    padding: 34px 36px 38px 36px;
+    padding: 34px 36px 28px 36px;
     position: relative;
     overflow: hidden;
   }
@@ -110,6 +110,7 @@
     font-size: 12.5px;
     font-weight: 800;
     letter-spacing: 0.8px;
+    font-variant-numeric: tabular-nums;
   }
   .stats-row {
     display: flex;
@@ -122,6 +123,7 @@
   .stats-row strong {
     color: #1e293b;
     font-weight: 800;
+    font-variant-numeric: tabular-nums;
   }
   .stats-dot {
     width: 4px;
@@ -187,8 +189,8 @@
     justify-content: center;
   }
   .news-card.has-image .card-body {
-    width: 64%;
-    padding: 22px 18px 22px 22px;
+    width: 60%;
+    padding: 22px 16px 22px 22px;
   }
   .news-card.no-image .card-body {
     width: 100%;
@@ -213,6 +215,7 @@
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
     box-shadow: 0 2px 6px rgba(var(--accent-rgb), 0.25);
   }
   .card-cat {
@@ -237,6 +240,7 @@
     font-size: 11.5px;
     font-weight: 500;
     color: #64748b;
+    font-variant-numeric: tabular-nums;
   }
   .card-title {
     font-size: 19px;
@@ -253,33 +257,33 @@
     line-height: 1.66;
     word-break: break-word;
   }
-  /* 使用 CSS mask-image 控制图片自身的 Alpha 透明度，从右向左逐渐透明融入卡片马卡龙底色，绝不发白、绝无接缝 */
+  /* 使用 CSS mask-image 控制图片自身的 Alpha 透明度，前段压低透明度保护右侧文字对比度 */
   .card-artwork {
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 58%;
+    width: 56%;
     z-index: 1;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(
       90deg,
       rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.04) 12%,
-      rgba(0, 0, 0, 0.18) 28%,
-      rgba(0, 0, 0, 0.48) 48%,
-      rgba(0, 0, 0, 0.80) 68%,
-      rgba(0, 0, 0, 0.96) 85%,
+      rgba(0, 0, 0, 0.03) 18%,
+      rgba(0, 0, 0, 0.16) 35%,
+      rgba(0, 0, 0, 0.50) 56%,
+      rgba(0, 0, 0, 0.84) 76%,
+      rgba(0, 0, 0, 0.97) 90%,
       rgba(0, 0, 0, 1) 100%
     );
     mask-image: linear-gradient(
       90deg,
       rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.04) 12%,
-      rgba(0, 0, 0, 0.18) 28%,
-      rgba(0, 0, 0, 0.48) 48%,
-      rgba(0, 0, 0, 0.80) 68%,
-      rgba(0, 0, 0, 0.96) 85%,
+      rgba(0, 0, 0, 0.03) 18%,
+      rgba(0, 0, 0, 0.16) 35%,
+      rgba(0, 0, 0, 0.50) 56%,
+      rgba(0, 0, 0, 0.84) 76%,
+      rgba(0, 0, 0, 0.97) 90%,
       rgba(0, 0, 0, 1) 100%
     );
   }
@@ -302,6 +306,29 @@
     pointer-events: none;
     z-index: 1;
     user-select: none;
+    font-variant-numeric: tabular-nums;
+  }
+  .digest-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(var(--theme-accent-rgb, 112, 72, 232), 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .digest-footer-brand {
+    color: var(--theme-accent, #7048e8);
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    opacity: 0.82;
   }
 </style>
 </head>
@@ -382,6 +409,11 @@
         {% endif %}
       </div>
       {% endfor %}
+    </div>
+
+    <div class="digest-footer">
+      <span>{% if group_name %}{{ group_name }}{% else %}TWITTER RSS{% endif %}{% if generated_at %} · 生成于 {{ generated_at }}{% endif %}</span>
+      <span class="digest-footer-brand">DAILY DIGEST</span>
     </div>
   </div>
 </body>

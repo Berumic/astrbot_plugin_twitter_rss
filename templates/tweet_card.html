@@ -1,8 +1,50 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="theme-{{ card_theme|default('light') }}">
 <head>
 <meta charset="UTF-8">
 <style>
+  :root {
+    --sentinel-bg: #fefefe;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --accent-blue: #1d9bf0;
+    --accent-green: #059669;
+    --accent-green-bg: rgba(16, 185, 129, 0.12);
+    --border-subtle: #e2e8f0;
+    --border-soft: #f1f5f9;
+    --surface-soft: #f8fafc;
+    --trans-bg: #f5f9ff;
+    --trans-border: #dcebff;
+    --brand-bg: #0f172a;
+    --brand-fg: #ffffff;
+    --quote-bg: #f8fafc;
+    --quote-border: #cbd5e1;
+    --quote-body: #1e293b;
+    --footer-border: #eef2f6;
+  }
+  html.theme-dark {
+    --sentinel-bg: #010101;
+    --card-bg: #15202b;
+    --text-primary: #f7f9f9;
+    --text-secondary: #d9e2ec;
+    --text-muted: #8b98a5;
+    --accent-blue: #38a8f5;
+    --accent-green: #34d399;
+    --accent-green-bg: rgba(52, 211, 153, 0.16);
+    --border-subtle: #2f3b47;
+    --border-soft: #253341;
+    --surface-soft: #1c2938;
+    --trans-bg: #192734;
+    --trans-border: #26394d;
+    --brand-bg: #f7f9f9;
+    --brand-fg: #0f1419;
+    --quote-bg: #1c2938;
+    --quote-border: #38444d;
+    --quote-body: #e2e8f0;
+    --footer-border: #253341;
+  }
   * {
     box-sizing: border-box;
     margin: 0;
@@ -12,52 +54,51 @@
     width: 100%;
     margin: 0;
     padding: 0;
-    background: #fefefe;
+    background: var(--sentinel-bg);
   }
   body {
     width: 100%;
     margin: 0;
     padding: 0;
-    background: #ffffff;
+    background: var(--card-bg);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans CJK SC", "Microsoft YaHei", "Arial Unicode MS", sans-serif;
-    color: #0f172a;
+    color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
   }
   .card {
     width: 100%;
-    background: #ffffff;
-    padding: 28px 32px;
+    background: var(--card-bg);
+    padding: 26px 32px 22px 32px;
   }
   .retweet-banner {
     display: flex;
     align-items: center;
     gap: 8px;
     margin-bottom: 12px;
-    padding-left: 8px;
-    font-size: 13.5px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--accent-green-bg);
+    font-size: 13px;
     font-weight: 700;
-    color: #059669;
+    color: var(--accent-green);
+    width: fit-content;
   }
   .retweet-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #059669;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 900;
+    line-height: 1;
   }
   .retweet-mini-avatar {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     overflow: hidden;
     background: #10b981;
     flex-shrink: 0;
-    border: 1px solid #d1fae5;
+    border: 1px solid rgba(16, 185, 129, 0.35);
   }
   .retweet-mini-avatar img {
     width: 100%;
@@ -75,12 +116,13 @@
     display: flex;
     align-items: center;
     gap: 14px;
+    min-width: 0;
   }
   .avatar {
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: #1d9bf0;
+    background: var(--accent-blue);
     color: #ffffff;
     display: flex;
     align-items: center;
@@ -89,7 +131,7 @@
     font-weight: 700;
     overflow: hidden;
     flex-shrink: 0;
-    border: 1px solid #e2e8f0;
+    border: 1.5px solid var(--border-subtle);
   }
   .avatar img {
     width: 100%;
@@ -100,6 +142,7 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
+    min-width: 0;
   }
   .author-name-row {
     display: flex;
@@ -109,7 +152,8 @@
   .author-name {
     font-size: 19px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-primary);
+    line-height: 1.25;
   }
   .verified-badge {
     display: inline-flex;
@@ -118,66 +162,71 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: #1d9bf0;
+    background: var(--accent-blue);
     color: #ffffff;
     font-size: 11px;
     font-weight: 900;
+    flex-shrink: 0;
   }
   .author-sub {
     font-size: 14px;
-    color: #64748b;
+    color: var(--text-muted);
     font-weight: 500;
   }
   .brand-logo {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
-    background: #0f172a;
-    color: #ffffff;
+    border-radius: 10px;
+    background: var(--brand-bg);
+    color: var(--brand-fg);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 900;
+    flex-shrink: 0;
   }
   .tweet-section {
     margin-bottom: 12px;
   }
   .tweet-body {
     font-size: 18px;
-    line-height: 1.65;
-    color: #0f172a;
+    line-height: 1.66;
+    color: var(--text-primary);
     white-space: pre-wrap;
     word-break: break-word;
   }
   .tweet-tags {
-    margin-top: 4px;
-    font-size: 17px;
+    margin-top: 6px;
+    font-size: 16.5px;
     line-height: 1.6;
-    color: #1d9bf0;
+    color: var(--accent-blue);
     font-weight: 500;
     word-break: break-word;
   }
   .trans-section {
-    margin-top: 8px;
+    margin-top: 12px;
     margin-bottom: 14px;
-    padding-top: 10px;
-    border-top: 1px solid #f1f5f9;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: var(--trans-bg);
+    border: 1px solid var(--trans-border);
+    border-left: 3.5px solid var(--accent-blue);
   }
   ruby { ruby-position: over; ruby-align: center; }
   ruby rt {
-    font-size: 0.52em;
-    font-weight: 400;
+    font-size: 0.54em;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: 0;
-    color: #64748b;
+    color: var(--text-muted);
   }
-  .tweet-tags ruby rt, .quote-tags ruby rt { color: #1d9bf0; }
-  .has-furigana { line-height: 2.05; }
+  .tweet-tags ruby rt, .quote-tags ruby rt { color: var(--accent-blue); }
+  .has-furigana { line-height: 2.08; }
   .trans-body {
     font-size: 16.5px;
-    line-height: 1.65;
-    color: #334155;
+    line-height: 1.66;
+    color: var(--text-secondary);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -186,43 +235,54 @@
     align-items: center;
     gap: 6px;
     margin-bottom: 6px;
-    color: #1d9bf0;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    color: var(--accent-blue);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 18px;
+    letter-spacing: 0.3px;
   }
   .translation-label svg {
-    width: 17px;
-    height: 17px;
+    width: 15px;
+    height: 15px;
     flex-shrink: 0;
   }
   .trans-tags {
-    margin-top: 4px;
-    font-size: 16.5px;
-    line-height: 1.6;
-    color: #1d9bf0;
+    margin-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--accent-blue);
     font-weight: 500;
     word-break: break-word;
   }
   .media-grid {
     display: grid;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 14px;
     border-radius: 16px;
     overflow: hidden;
   }
   .media-grid.count-1 {
     grid-template-columns: 1fr;
   }
-  .media-grid.count-2, .media-grid.count-3, .media-grid.count-4 {
+  .media-grid.count-2,
+  .media-grid.count-3,
+  .media-grid.count-4 {
     grid-template-columns: 1fr 1fr;
   }
+  .media-grid.count-3 {
+    grid-template-rows: 220px 220px;
+  }
+  .media-grid.count-3 .media-item:first-child {
+    grid-row: span 2;
+    height: 100%;
+  }
   .media-item {
+    position: relative;
     width: 100%;
     overflow: hidden;
-    background: #f8fafc;
+    background: var(--surface-soft);
     border-radius: 14px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -230,22 +290,69 @@
   .media-grid.count-1 .media-item img {
     width: 100%;
     height: auto;
+    max-height: 1200px;
+    object-fit: cover;
+    object-position: center top;
     display: block;
   }
   .media-grid.count-2 .media-item img,
-  .media-grid.count-3 .media-item img,
   .media-grid.count-4 .media-item img {
     width: 100%;
-    height: 320px;
+    height: 310px;
     object-fit: cover;
     display: block;
+  }
+  .media-grid.count-3 .media-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .video-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.16);
+    pointer-events: none;
+  }
+  .video-play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.72);
+    border: 2.5px solid rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .video-play-btn svg {
+    width: 26px;
+    height: 26px;
+    fill: #ffffff;
+    margin-left: 4px;
+  }
+  .video-badge {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.78);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
   }
   /* 引用转发 (Quote Tweet) 嵌套卡片样式 */
   .quote-card {
     margin-top: 14px;
-    border: 1.5px solid #cbd5e1;
+    border: 1.5px solid var(--quote-border);
     border-radius: 16px;
-    background: #f8fafc;
+    background: var(--quote-bg);
     padding: 16px 18px;
     overflow: hidden;
   }
@@ -259,7 +366,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #1d9bf0;
+    background: var(--accent-blue);
     color: #ffffff;
     font-size: 13px;
     font-weight: 700;
@@ -278,17 +385,17 @@
   .quote-author-name {
     font-size: 15px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-primary);
   }
   .quote-author-handle {
     font-size: 13.5px;
     font-weight: 500;
-    color: #64748b;
+    color: var(--text-muted);
   }
   .quote-body {
     font-size: 15.5px;
     line-height: 1.58;
-    color: #1e293b;
+    color: var(--quote-body);
     white-space: pre-wrap;
     word-break: break-word;
   }
@@ -296,9 +403,36 @@
     margin-top: 4px;
     font-size: 15px;
     line-height: 1.55;
-    color: #1d9bf0;
+    color: var(--accent-blue);
     font-weight: 500;
     word-break: break-word;
+  }
+  .card-footer {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--footer-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .footer-pills {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-pill {
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
   }
 </style>
 </head>
@@ -328,9 +462,11 @@
         <div class="author-meta">
           <div class="author-name-row">
             <span class="author-name">{{ author_name }}</span>
+            {% if is_verified %}
             <span class="verified-badge">✓</span>
+            {% endif %}
           </div>
-          <span class="author-sub">@{{ username }}{% if pub_date %} · {{ pub_date }}{% endif %}</span>
+          <span class="author-sub">@{{ username }}</span>
         </div>
       </div>
       <div class="brand-logo">𝕏</div>
@@ -350,7 +486,7 @@
     {% if (orig_body and translated_body) or translated_tags %}
     <div class="trans-section">
       <div class="translation-label">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 5h12M9 3v2M5 5c.8 4 3.5 7.5 7 10M13 5c-.8 4-3.5 7.5-8 11M13 21l4.5-11L22 21M15 17h5" />
         </svg>
         <span>AI 翻译</span>
@@ -400,8 +536,30 @@
       {% for img_src in display_images[:4] %}
       <div class="media-item">
         <img src="{{ img_src }}" onerror="this.parentNode.style.display='none';" />
+        {% if has_video and loop.first %}
+        <div class="video-play-overlay">
+          <div class="video-play-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" /></svg>
+          </div>
+        </div>
+        <div class="video-badge">VIDEO</div>
+        {% endif %}
       </div>
       {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if pub_date or subscription_hashtag or has_video %}
+    <div class="card-footer">
+      <span>{% if pub_date %}{{ pub_date }}{% else %}X / Twitter{% endif %}</span>
+      <div class="footer-pills">
+        {% if subscription_hashtag %}
+        <span class="footer-pill">#{{ subscription_hashtag }}</span>
+        {% endif %}
+        {% if has_video %}
+        <span class="footer-pill">视频推文</span>
+        {% endif %}
+      </div>
     </div>
     {% endif %}
   </div>
